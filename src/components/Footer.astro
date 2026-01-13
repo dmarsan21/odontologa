@@ -1,0 +1,86 @@
+---
+import { Image } from "astro:assets";
+import footerLogo from "../assets/images/footer-logo.png";
+---
+
+<footer class="bg-blue-900 text-white py-8">
+  <div class="container mx-auto px-4 grid md:grid-cols-3 gap-8">
+    <!-- Logo y descripción -->
+    <div>
+      <a href="/" class="flex items-center space-x-2">
+        <Image
+          src={footerLogo}
+          alt="Logo Clínica Dental"
+          class="h-14 w-auto"
+          loading="eager"
+        />
+      </a>
+      <p class="mt-4 text-gray-300 text-sm">
+        Tu salud dental en buenas manos. Atención profesional y personalizada en
+        Puebla.
+      </p>
+    </div>
+
+    <!-- Links rápidos -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4">Enlaces</h3>
+      <ul class="space-y-2 text-gray-300">
+        <li><a href="#servicios" class="hover:text-white">Servicios</a></li>
+        <li><a href="#testimonios" class="hover:text-white">Testimonios</a></li>
+        <li><a href="#contacto" class="hover:text-white">Contacto</a></li>
+        <li>
+          <a href="/privacidad" class="hover:text-white">Aviso de privacidad</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Redes sociales -->
+    <div>
+      <h3 class="text-lg font-semibold mb-4">Síguenos</h3>
+      <div class="flex space-x-4">
+        <a
+          href="https://facebook.com"
+          target="_blank"
+          class="hover:text-blue-400">Facebook</a
+        >
+        <a
+          href="https://instagram.com"
+          target="_blank"
+          class="hover:text-pink-400">Instagram</a
+        >
+        <a
+          href="https://wa.me/521234567890"
+          target="_blank"
+          class="hover:text-green-400">WhatsApp</a
+        >
+      </div>
+    </div>
+  </div>
+
+  <!-- Línea inferior -->
+  <div
+    class="mt-8 border-t border-white pt-4 text-center text-gray-300 text-sm space-x-2"
+  >
+    © {new Date().getFullYear()} Clínica Dental, Todos los derechos reservados.
+    <span>
+      Hospedado por:
+      <a
+        href="https://rockhostingplus.com"
+        target="_blank"
+        class="hover:text-white font-semibold"
+      >
+        Rock Hosting Plus
+      </a>
+    </span>
+    <span>
+      Diseñado por
+      <a
+        href="https://daviddevmx.com"
+        target="_blank"
+        class="hover:text-white font-semibold"
+      >
+        &lt;DEVMARSAN&gt;
+      </a>
+    </span>
+  </div>
+</footer>
