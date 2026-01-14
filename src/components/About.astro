@@ -1,0 +1,94 @@
+---
+import { Image } from "astro:assets";
+import doctoraImg from "../assets/images/angie.png";
+---
+
+<section id="sobre-mi" class="py-24 bg-white overflow-hidden">
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col md:flex-row items-center gap-16">
+      <div class="relative w-full md:w-1/2">
+        <div
+          class="absolute -top-6 -left-6 w-64 h-64 bg-blue-50 rounded-full mix-blend-multiply filter blur-3xl opacity-70"
+        >
+        </div>
+        <div
+          class="absolute -bottom-10 -right-10 w-72 h-72 bg-teal-50 rounded-full mix-blend-multiply filter blur-3xl opacity-70"
+        >
+        </div>
+
+        <div class="relative">
+          <Image
+            src={doctoraImg}
+            alt="Dra. Elena Rodríguez - Especialista en Odontología Moderna"
+            class="rounded-3xl shadow-2xl w-full object-cover aspect-[4/5] md:aspect-auto"
+          />
+          <div
+            class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl hidden lg:block border border-blue-50"
+          >
+            <p class="text-4xl font-bold text-blue-600">+12</p>
+            <p
+              class="text-sm text-gray-500 font-medium uppercase tracking-wider"
+            >
+              Años de<br />Experiencia
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full md:w-1/2">
+        <span
+          class="text-blue-600 font-semibold tracking-widest uppercase text-sm"
+          >Compromiso con tu salud</span
+        >
+        <h2
+          class="text-4xl md:text-5xl font-extrabold text-slate-900 mt-4 mb-6 leading-tight"
+        >
+          Cuidando cada sonrisa con <span
+            class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-teal-500"
+            >pasión y tecnología.</span
+          >
+        </h2>
+
+        <div class="space-y-6 text-lg text-slate-600 leading-relaxed">
+          <p>
+            Soy la <strong>Dra. Angie Puente</strong>, y mi misión es
+            transformar la visita al dentista en una experiencia de bienestar y
+            confianza. Con una especialidad en Odontología Estética y
+            Rehabilitación Oral, he dedicado mi carrera a combinar la precisión
+            técnica con un trato humano y cercano.
+          </p>
+
+          <p>
+            Entiendo que cada paciente es único. Por eso, en nuestra clínica no
+            solo tratamos dientes; cuidamos personas. Nos enfocamos en
+            diagnósticos precisos mediante tecnología de vanguardia, asegurando
+            tratamientos mínimamente invasivos y resultados duraderos.
+          </p>
+        </div>
+
+        <div
+          class="mt-10 grid grid-cols-2 gap-6 border-t border-slate-100 pt-10"
+        >
+          <div>
+            <h4 class="font-bold text-slate-800 flex items-center gap-2">
+              <span class="w-2 h-2 bg-blue-500 rounded-full"></span>
+              Especialización
+            </h4>
+            <p class="text-sm text-slate-500 mt-1">
+              Maestría en Rehabilitación Oral y Estética Avanzada.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-800 flex items-center gap-2">
+              <span class="w-2 h-2 bg-teal-500 rounded-full"></span>
+              Filosofía
+            </h4>
+            <p class="text-sm text-slate-500 mt-1">
+              Odontología preventiva y mínimamente invasiva.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

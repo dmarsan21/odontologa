@@ -1,0 +1,80 @@
+---
+/* Map.astro */
+const direccion = "Av. Principal #123, Col. Centro, Puebla, México";
+// Reemplaza el link del src con tu enlace real de Google Maps Embed
+const googleMapsUrl =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.4111!2d-98.2034!3d19.0413!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDAyJzI4LjciTiA5OMKwMTInMTIuMiJX!5e0!3m2!1ses!2smx!4v1625000000000!5m2!1ses!2smx";
+---
+
+<section id="ubicacion" class="py-24 bg-white">
+  <div class="container mx-auto px-6">
+    <div class="max-w-4xl mx-auto text-center mb-12">
+      <h2 class="text-4xl font-bold text-slate-900 mb-4">Nuestra Ubicación</h2>
+      <p class="text-lg text-slate-600">
+        Visítanos en nuestras modernas instalaciones y agenda tu cita con la <strong
+          >Dra. Angie Puente</strong
+        >.
+      </p>
+    </div>
+
+    <div class="relative group">
+      <div
+        class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-teal-400 rounded-3xl blur opacity-25 group-hover:opacity-40 transition duration-1000"
+      >
+      </div>
+
+      <div
+        class="relative bg-white rounded-3xl overflow-hidden shadow-2xl border border-slate-100 h-[500px]"
+      >
+        <iframe
+          src={googleMapsUrl}
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="grayscale-[20%] contrast-[1.1] hover:grayscale-0 transition-all duration-700"
+        >
+        </iframe>
+
+        <div
+          class="absolute bottom-6 left-6 right-6 md:right-auto md:w-80 bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-xl border border-white/50"
+        >
+          <h4 class="font-bold text-slate-900 flex items-center gap-2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5 text-blue-600"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z"
+                clip-rule="evenodd"></path>
+            </svg>
+            ¿Cómo llegar?
+          </h4>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            {direccion}
+          </p>
+          <div
+            class="mt-4 pt-4 border-t border-slate-200 flex justify-between items-center"
+          >
+            <span
+              class="text-xs font-bold text-blue-600 uppercase tracking-wider"
+              >Estacionamiento gratuito</span
+            >
+            <!-- <a
+              href="https://maps.app.goo.gl/..."
+              target="_blank"
+              class="text-xs bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700 transition-colors"
+            >
+              Abrir GPS
+            </a> -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

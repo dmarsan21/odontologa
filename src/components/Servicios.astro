@@ -1,5 +1,32 @@
 ---
-/* Servicios.astro */
+import { Image } from "astro:assets";
+import imgCard1 from "../assets/images/card1.png";
+import imgCard2 from "../assets/images/card2.png";
+import imgCard3 from "../assets/images/card3.png";
+
+const servicios = [
+  {
+    titulo: "Limpieza Dental",
+    descripcion:
+      "Mantén tu sonrisa sana y brillante con nuestro tratamiento profesional preventivo.",
+    puntos: ["Eliminación de placa", "Prevención de caries"],
+    imagen: imgCard1,
+  },
+  {
+    titulo: "Ortodoncia",
+    descripcion:
+      "Corrige la posición de tus dientes con brackets estéticos o alineadores invisibles de última generación.",
+    puntos: ["Brackets metálicos", "Alineadores invisibles"],
+    imagen: imgCard2,
+  },
+  {
+    titulo: "Implantes",
+    descripcion:
+      "Recupera tu sonrisa con soluciones modernas, duraderas y de aspecto natural.",
+    puntos: ["Implantes de titanio", "Mínimamente invasivos"],
+    imagen: imgCard3,
+  },
+];
 ---
 
 <section id="servicios" class="py-16 bg-gray-50">
@@ -7,21 +34,43 @@
     <h2 class="text-3xl font-bold text-center text-blue-900 mb-12">
       Nuestros Servicios
     </h2>
+
     <div class="grid md:grid-cols-3 gap-8">
-      <div class="p-6 bg-white shadow rounded text-center">
-        <h3 class="text-xl font-semibold text-blue-800">Limpieza Dental</h3>
-        <p class="mt-2 text-gray-600">Mantén tu sonrisa sana y brillante.</p>
-      </div>
-      <div class="p-6 bg-white shadow rounded text-center">
-        <h3 class="text-xl font-semibold text-blue-800">Ortodoncia</h3>
-        <p class="mt-2 text-gray-600">Corrige la posición de tus dientes.</p>
-      </div>
-      <div class="p-6 bg-white shadow rounded text-center">
-        <h3 class="text-xl font-semibold text-blue-800">Implantes</h3>
-        <p class="mt-2 text-gray-600">
-          Recupera tu sonrisa con soluciones modernas.
-        </p>
-      </div>
+      {
+        servicios.map((servicio) => (
+          <div class="flex flex-col bg-white shadow-md rounded-2xl overflow-hidden transform transition hover:scale-[1.02] hover:shadow-xl border border-gray-100">
+            {/* Componente Image de Astro optimizado */}
+            <Image
+              src={servicio.imagen}
+              alt={servicio.titulo}
+              width={600}
+              height={400}
+              class="w-full h-52 object-cover"
+            />
+
+            <div class="p-6 text-center flex flex-col flex-grow">
+              <h3 class="text-xl font-bold text-blue-800 mb-2">
+                {servicio.titulo}
+              </h3>
+              <p class="text-gray-600 leading-relaxed mb-4">
+                {servicio.descripcion}
+              </p>
+
+              <ul class="text-sm text-gray-500 space-y-2 mb-6 text-left inline-block mx-auto">
+                {servicio.puntos.map((punto) => (
+                  <li class="flex items-center">
+                    <span class="text-blue-500 mr-2">✔</span> {punto}
+                  </li>
+                ))}
+              </ul>
+
+              <button class="mt-auto w-full py-3 px-4 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-700 transition-colors shadow-lg shadow-blue-200">
+                Agendar cita
+              </button>
+            </div>
+          </div>
+        ))
+      }
     </div>
   </div>
 </section>
